@@ -17,7 +17,7 @@ Agogo Company is an e‑commerce demo built with **Django 2.2**.  It provides a 
 2. Install the required packages:
 
    ```bash
-   pip install django==2.2.10 django-crispy-forms django-allauth moncashify
+   pip install django==2.2.28 django-crispy-forms django-allauth moncashify
    ```
 3. Apply database migrations and create a superuser:
 
@@ -57,3 +57,6 @@ The repository is organised into several Django apps:
 ## License
 
 This project is provided for educational purposes and contains no production secrets.
+
+
+The historical Django 2.2 setup is for compatibility work only. Use an isolated database for testing. The translation smoke test does not contact MonCash.

@@ -1,0 +1,33 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Django>=5.2,<5.3'
+      - run: python -m compileall -q accounts
+      - name: Load the account model with isolated settings
+        run: |
+          python - <<'PYTHON'
+          import django
+          from django.conf import settings
+          settings.configure(INSTALLED_APPS=["django.contrib.auth", "django.contrib.contenttypes", "accounts"], USE_I18N=False)
+          django.setup()
+          from django.apps import apps
+          assert list(apps.get_app_config("accounts").get_models())
+          PYTHON
